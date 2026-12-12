@@ -1,263 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Note from the Void | IGY6 Press</title>
-
 <style>
-
-:root {
-    color-scheme: dark;
-    --ink: #eeeaf8;
-    --muted: #b6afca;
-    --accent: #c4b0fa;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background-color: #080b18;
-    color: var(--ink);
-    font: 17px/1.8 system-ui, sans-serif;
-    min-height: 100vh;
-}
-
-/* FULL-SCREEN BACKGROUND IMAGE */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-
-    background-image:
-        linear-gradient(
-            rgba(8, 11, 24, 0.35),
-            rgba(8, 11, 24, 0.55)
-        ),
-        url("images/cover.jpg");
-
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-}
-
-body {
-    isolation: isolate;
-}
-
-/* PAGE LAYOUT */
-
-header, main, footer {
-    max-width: 760px;
-    margin: auto;
-    padding: 24px;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #ffffff20;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-a {
-    color: var(--accent);
-}
-
-.hero {
-    text-align: center;
-    padding: 65px 0 45px;
-}
-
-/* ORBIT SYMBOL */
-
-.orbit {
-    width: 72px;
-    height: 72px;
-    border: 1px solid #c4b0fa80;
-    border-radius: 50%;
-    margin: 0 auto 24px;
-    box-shadow:
-        0 0 40px #9571ee45,
-        inset 0 0 25px #9571ee35;
-    display: grid;
-    place-items: center;
-}
-
-.orbit:after {
-    content: '✦';
-    color: #e2d4ff;
-    font-size: 30px;
-}
-
-/* TYPOGRAPHY */
-
-h1, h2 {
-    font-family: Georgia, serif;
-    font-weight: normal;
-    line-height: 1.2;
-}
-
-h1 {
-    font-size: clamp(40px, 8vw, 68px);
-    margin: 0 0 14px;
-}
-
-h2 {
-    font-size: 34px;
-    margin: 12px 0;
-}
-
-.tagline, .meta, footer {
-    color: var(--muted);
-}
-
-.meta {
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-/* ARTICLE */
-
-article {
-    background: rgba(8, 11, 24, 0.65);
-    border: 1px solid #ffffff26;
-    border-radius: 12px;
-    padding: 32px;
-}
-
-article p {
-    max-width: 65ch;
-}
-
-/* MULTIMEDIA */
-
-img, video {
-    display: block;
-    max-width: 100%;
-    border-radius: 8px;
-}
-
-audio {
-    width: 100%;
-    margin: 12px 0;
-}
-
-.music-player {
-    margin: 30px 0;
-    padding: 20px;
-    background: rgba(150, 120, 220, 0.10);
-    border: 1px solid rgba(150, 120, 220, 0.25);
-    border-radius: 12px;
-}
-
-.music-player h3 {
-    color: var(--accent);
-    margin-top: 0;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid #ffffff20;
-    text-align: center;
-    font-size: 13px;
-}
-
-/* MOBILE DISPLAY */
-
-@media (max-width: 600px) {
-    header, main, footer {
-        padding: 16px;
-    }
-
-    article {
-        padding: 20px;
-    }
-
-    .hero {
-        padding: 45px 0 30px;
-    }
-}
-
+:root { color-scheme:dark; --ink:#eeeaf8; --muted:#b6afca; --accent:#c4b0fa; }
+* { box-sizing:border-box; }
+body { margin:0; background:#080b18; color:var(--ink); font:17px/1.8 system-ui,sans-serif; min-height:100vh; isolation:isolate; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; background-image:linear-gradient(rgba(8,11,24,.35),rgba(8,11,24,.55)),url("images/cover.jpg"); background-size:cover; background-position:center; background-repeat:no-repeat; }
+header,main,footer { max-width:760px; margin:auto; padding:24px; }
+header { display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid #ffffff20; font-size:12px; letter-spacing:2px; }
+a { color:var(--accent); text-underline-offset:4px; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+.hero { text-align:center; padding:65px 0 45px; }
+.orbit { width:72px; height:72px; border:1px solid #c4b0fa80; border-radius:50%; margin:0 auto 24px; box-shadow:0 0 40px #9571ee45,inset 0 0 25px #9571ee35; display:grid; place-items:center; }
+.orbit:after { content:'✦'; color:#e2d4ff; font-size:30px; }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:normal; line-height:1.2; }
+h1 { font-size:clamp(40px,8vw,68px); margin:0 0 14px; }
+h2 { font-size:34px; margin:12px 0; }
+h3 { font-size:25px; margin:10px 0; }
+.tagline,.meta,footer { color:var(--muted); }
+.meta,.eyebrow { font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+.eyebrow { color:var(--accent); margin:0 0 12px; }
+article,.previous { background:rgba(8,11,24,.65); border:1px solid #ffffff26; border-radius:12px; padding:32px; }
+article p { max-width:65ch; }
+img,video { display:block; max-width:100%; border-radius:8px; }
+audio { width:100%; margin:12px 0; }
+.music-player { margin:30px 0; padding:20px; background:rgba(150,120,220,.10); border:1px solid rgba(150,120,220,.25); border-radius:12px; }
+.music-player h3 { color:var(--accent); margin-top:0; }
+.previous { margin-top:36px; }
+.previous h2 { text-align:center; font-size:28px; margin:0 0 24px; }
+.note-preview { padding:20px 0; border-top:1px solid #ffffff26; }
+.note-preview:last-child { padding-bottom:0; }
+.note-preview p { margin:8px 0; }
+.explore { text-align:center; padding:40px 0 20px; }
+.explore a { display:inline-block; padding:12px 22px; border:1px solid #c4b0fa80; border-radius:8px; text-decoration:none; }
+.explore a:hover { background:#c4b0fa20; }
+footer { border-top:1px solid #ffffff20; text-align:center; font-size:13px; }
+@media(max-width:600px) { header,main,footer { padding:16px; } article,.previous { padding:20px; } .hero { padding:45px 0 30px; } }
 </style>
 </head>
-
 <body>
-
-<header>
-    <span>IGY6 PRESS</span>
-    <a href="#latest">Latest note</a>
-</header>
-
+<header><span>IGY6 PRESS</span><a href="#latest">Latest note</a></header>
 <main>
-
-<section class="hero">
-    <div class="orbit" aria-hidden="true"></div>
-
-    <h1>Note from the Void</h1>
-
-    <p class="tagline">
-        Musings from somewhere in the field of possibilities.
-    </p>
-</section>
-
+<section class="hero"><div class="orbit" aria-hidden="true"></div><h1>Note from the Void</h1><p class="tagline">Musings from somewhere in the field of possibilities.</p></section>
 <article id="latest">
-
-    <p class="meta">December 11, 2026 · Note 001</p>
-
-    <h2>What if?</h2>
-
-    <p><strong>BOOM</strong></p>
-
-    <p>Two little words. A whole field of possibilities.</p>
-
-    <p>What if we gave ourselves a little more room to wonder? To be curious about who we are, what we might become, and what else is possible?</p>
-
-    <p>Consider this a little corner of the universe where curiosity has room to play.</p>
-
-    <!-- AUDIO PLAYER -->
-
-    <section class="music-player">
-
-        <h3>Another Color of Me</h3>
-
-   <audio controls preload="metadata"
-       src="https://void.igy6press.com/audio/another-color-of-me.mp3">
-    Your browser does not support audio playback.
-    </audio>
-
-    </section>
-
-    <!-- OPTIONAL VIDEO
-
-    <h3>Watch</h3>
-
-    <video controls preload="none"
-           src="video/my-video.mp4">
-        Your browser does not support video playback.
-    </video>
-
-    -->
-
-    <p><em>Meet me in the Void.</em></p>
-
+<p class="eyebrow">The latest note</p>
+<p class="meta"><time datetime="2026-12-11">December 11, 2026</time></p>
+<h2>What if?</h2>
+<p><strong>BOOM</strong></p>
+<p>Two little words. A whole field of possibilities.</p>
+<p>What if we gave ourselves a little more room to wonder? To be curious about who we are, what we might become, and what else is possible?</p>
+<p>Consider this a little corner of the universe where curiosity has room to play.</p>
+<section class="music-player"><h3>Another Color of Me</h3><audio controls preload="metadata" src="https://void.igy6press.com/audio/another-color-of-me.mp3">Your browser does not support audio playback.</audio></section>
+<p><em>Meet me in the Void.</em></p>
 </article>
-
+<!-- PHASE 2: Replace these commented templates with real notes and verified links. They are intentionally hidden until those pages exist.
+<section class="previous" aria-labelledby="previous-heading">
+<h2 id="previous-heading">Previously in the Void</h2>
+<div class="note-preview">
+<p class="meta"><time datetime="YYYY-MM-DD">Publication date</time></p>
+<h3><a href="notes/NOTE-FILENAME.html">Previous note title</a></h3>
+<p>Short excerpt.</p>
+</div>
+<div class="note-preview">
+<p class="meta"><time datetime="YYYY-MM-DD">Publication date</time></p>
+<h3><a href="notes/NOTE-FILENAME.html">Earlier note title</a></h3>
+<p>Short excerpt.</p>
+</div>
+</section>
+-->
+<!-- PHASE 3: Enable when the archive exists.
+<nav class="explore" aria-label="Archive"><a href="notes/">Explore the Void Notes →</a></nav>
+-->
 </main>
-
-<footer>
-    © 2026 IGY6 Press · Note from the Void
-</footer>
-
+<footer>© 2026 IGY6 Press · Note from the Void</footer>
 </body>
 </html>
