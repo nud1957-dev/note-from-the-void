@@ -1,6 +1,6 @@
 
 baseURL = "https://void.igy6press.com/"
-languageCode = "en-US"
+locale = "en-US"
 title = "Note from the Void"
 timeZone = "America/Phoenix"
 
