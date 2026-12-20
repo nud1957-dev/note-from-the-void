@@ -1,0 +1,22 @@
+
+baseURL = "https://void.igy6press.com/"
+languageCode = "en-US"
+title = "Note from the Void"
+timeZone = "America/Phoenix"
+
+enableRobotsTXT = true
+enableGitInfo = false
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  publisher = "IGY6 Press"
+  description = "Musings from somewhere in the field of possibilities."
+  archiveTitle = "Explore the Void"
+  mediaSectionTitle = "Beyond the Words"
+  featuredCount = 1
+  previousCount = 2
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
