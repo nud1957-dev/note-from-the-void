@@ -2,6 +2,7 @@
   "name": "note-from-the-void",
   "compatibility_date": "2026-12-08",
   "preview_urls": true,
+  "previews": {},
   "assets": {
     "directory": "./public",
     "html_handling": "none"
