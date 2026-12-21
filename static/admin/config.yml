@@ -1,0 +1,108 @@
+backend:
+  name: turbo-github
+  turbo_site_id: 3c619ecf-8a95-42e7-b61a-76453fc274e0
+
+site_url: https://hugo-development-note-from-the-void.nud1957.workers.dev
+display_url: https://hugo-development-note-from-the-void.nud1957.workers.dev
+
+locale: en
+
+media_folder: "static/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "notes"
+    label: "Notes from the Void"
+    label_singular: "Note"
+    folder: "content/notes"
+    create: true
+    delete: false
+    extension: "md"
+    format: "json-frontmatter"
+    slug: "{{slug}}"
+    identifier_field: "title"
+
+    fields:
+      - label: "Note Title"
+        name: "title"
+        widget: "string"
+
+      - label: "Publication Date"
+        name: "date"
+        widget: "datetime"
+
+      - label: "Permanent URL"
+        name: "url"
+        widget: "string"
+        hint: "Example: /notes/2026-12-21-0007.html"
+
+      - label: "Draft"
+        name: "draft"
+        widget: "boolean"
+        default: true
+
+      - label: "Homepage Excerpt"
+        name: "excerpt"
+        widget: "markdown"
+        required: false
+
+      - label: "Cover Image"
+        name: "cover"
+        widget: "image"
+        required: false
+
+      - label: "Cover Image Description"
+        name: "coverAlt"
+        widget: "string"
+        required: false
+
+      - label: "Audio Narration"
+        name: "narration"
+        widget: "file"
+        media_folder: "/static/audio"
+        public_folder: "/audio"
+        required: false
+
+      - label: "Note Content"
+        name: "body"
+        widget: "markdown"
+
+      - label: "Beyond the Words"
+        name: "media"
+        widget: "list"
+        required: false
+        fields:
+          - label: "Media Type"
+            name: "type"
+            widget: "select"
+            options:
+              - { label: "YouTube", value: "youtube" }
+              - { label: "Audio", value: "audio" }
+              - { label: "Video", value: "video" }
+              - { label: "Image", value: "image" }
+              - { label: "External Link", value: "link" }
+
+          - label: "Title"
+            name: "title"
+            widget: "string"
+            required: false
+
+          - label: "Description"
+            name: "description"
+            widget: "text"
+            required: false
+
+          - label: "YouTube Video ID"
+            name: "id"
+            widget: "string"
+            required: false
+
+          - label: "Media URL"
+            name: "url"
+            widget: "string"
+            required: false
+
+          - label: "Image Description"
+            name: "alt"
+            widget: "string"
+            required: false
