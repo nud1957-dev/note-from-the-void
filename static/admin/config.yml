@@ -21,8 +21,15 @@ collections:
     format: "json-frontmatter"
     slug: "{{slug}}"
     identifier_field: "title"
+    filter:
+      field: "contentType"
+      value: "note"
 
     fields:
+      - label: "Content Type"
+        name: "contentType"
+        widget: "hidden"
+        default: "note"
       - label: "Note Title"
         name: "title"
         widget: "string"
